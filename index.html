@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>首尔 3 日路线</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="phone-shell" aria-label="首尔三日游移动路线页面">
+      <section class="hero-panel">
+        <div class="status-row">
+          <span>5.23 - 5.25</span>
+          <span>Royal Hotel Seoul</span>
+        </div>
+        <div class="title-row">
+          <div>
+            <p class="eyebrow">SEOUL FIELD MAP</p>
+            <h1>吃喝逛街，顺路一点。</h1>
+          </div>
+          <button class="icon-button" id="fitMap" aria-label="重置地图视图">
+            <span aria-hidden="true">⌖</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="map-card" aria-label="首尔路线地图">
+        <div class="map-tabs" role="tablist" aria-label="选择每日路线">
+          <button class="day-tab is-active" role="tab" aria-selected="true" data-day="day1">
+            <span>Day 1</span>
+            <small>弘大 · 汝矣岛</small>
+          </button>
+          <button class="day-tab" role="tab" aria-selected="false" data-day="day2">
+            <span>Day 2</span>
+            <small>圣水 · 江南</small>
+          </button>
+          <button class="day-tab" role="tab" aria-selected="false" data-day="day3">
+            <span>Day 3</span>
+            <small>明洞 · 仁川</small>
+          </button>
+        </div>
+
+        <div class="map-stage" id="mapStage">
+          <div class="route-map" id="routeMap" aria-label="当天路线地图"></div>
+          <div class="map-fallback" id="mapFallback">
+            <p>真实地图加载中，点右上角也可以直接打开 Naver Map。</p>
+          </div>
+          <div class="map-caption" id="mapCaption">Day 1 · 明洞皇家酒店 → 延南洞 → 麻浦 → 汝矣岛汉江</div>
+          <a class="open-map-link" id="openMapLink" href="#" target="_blank" rel="noreferrer">查看当天路线</a>
+        </div>
+      </section>
+
+      <section class="route-sheet">
+        <div class="sheet-grip" aria-hidden="true"></div>
+        <div class="sheet-head">
+          <div>
+            <p class="eyebrow" id="dayDate">5.23 周六</p>
+            <h2 id="dayTitle">落地后直奔西边</h2>
+          </div>
+          <span class="route-count" id="routeCount">6 stops</span>
+        </div>
+        <div class="route-meta" id="routeMeta"></div>
+        <div class="timeline" id="timeline"></div>
+      </section>
+    </main>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
